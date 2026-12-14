@@ -1,0 +1,59 @@
+{
+  "format": "kubi-project",
+  "schemaVersion": 1,
+  "languageVersion": 1,
+  "projectId": "example-add-two-numbers",
+  "name": "Add two numbers",
+  "libraries": [
+    {
+      "id": "kubi.core",
+      "version": 1
+    }
+  ],
+  "program": {
+    "id": "program",
+    "kind": "kubi.core:program",
+    "version": 1,
+    "regions": {
+      "body": [
+        {
+          "id": "print",
+          "kind": "kubi.core:print",
+          "version": 1,
+          "inputs": {
+            "value": {
+              "id": "add",
+              "kind": "kubi.core:add",
+              "version": 1,
+              "inputs": {
+                "left": {
+                  "id": "ten",
+                  "kind": "kubi.core:int",
+                  "version": 1,
+                  "properties": {
+                    "value": "10"
+                  }
+                },
+                "right": {
+                  "id": "twenty",
+                  "kind": "kubi.core:int",
+                  "version": 1,
+                  "properties": {
+                    "value": "20"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "collapsed": [],
+    "showKotlin": true,
+    "showPalette": true,
+    "showInspector": true,
+    "showConsole": true
+  }
+}

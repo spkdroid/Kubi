@@ -1,0 +1,110 @@
+{
+  "format": "kubi-project",
+  "schemaVersion": 1,
+  "languageVersion": 1,
+  "projectId": "example-double",
+  "name": "Double",
+  "libraries": [
+    {
+      "id": "kubi.core",
+      "version": 1
+    }
+  ],
+  "program": {
+    "id": "program",
+    "kind": "kubi.core:program",
+    "version": 1,
+    "regions": {
+      "body": [
+        {
+          "id": "print-call",
+          "kind": "kubi.core:print",
+          "version": 1,
+          "inputs": {
+            "value": {
+              "id": "call-double",
+              "kind": "kubi.core:call",
+              "version": 1,
+              "properties": {
+                "function": "fn-double"
+              },
+              "inputs": {
+                "param-number": {
+                  "id": "twenty-one",
+                  "kind": "kubi.core:int",
+                  "version": 1,
+                  "properties": {
+                    "value": "21"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "fn-double",
+          "kind": "kubi.core:function",
+          "version": 1,
+          "properties": {
+            "name": "double",
+            "returnType": "INT"
+          },
+          "regions": {
+            "parameters": [
+              {
+                "id": "param-number",
+                "kind": "kubi.core:parameter",
+                "version": 1,
+                "properties": {
+                  "name": "number",
+                  "type": "INT"
+                }
+              }
+            ],
+            "body": [
+              {
+                "id": "return-double",
+                "kind": "kubi.core:return",
+                "version": 1,
+                "inputs": {
+                  "value": {
+                    "id": "multiply-two",
+                    "kind": "kubi.core:multiply",
+                    "version": 1,
+                    "inputs": {
+                      "left": {
+                        "id": "read-number",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "param-number"
+                        }
+                      },
+                      "right": {
+                        "id": "two",
+                        "kind": "kubi.core:int",
+                        "version": 1,
+                        "properties": {
+                          "value": "2"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "collapsed": [],
+    "showKotlin": true,
+    "showPalette": true,
+    "showInspector": true,
+    "showConsole": true
+  }
+}

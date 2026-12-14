@@ -1,0 +1,496 @@
+{
+  "format": "kubi-project",
+  "schemaVersion": 1,
+  "languageVersion": 1,
+  "projectId": "example-bouncing-ball",
+  "name": "Bouncing ball",
+  "libraries": [
+    {
+      "id": "kubi.canvas",
+      "version": 1
+    },
+    {
+      "id": "kubi.core",
+      "version": 1
+    }
+  ],
+  "program": {
+    "id": "program",
+    "kind": "kubi.core:program",
+    "version": 1,
+    "regions": {
+      "body": [
+        {
+          "id": "open",
+          "kind": "kubi.canvas:open",
+          "version": 1,
+          "properties": {
+            "width": "400",
+            "height": "400",
+            "title": "Bounce"
+          }
+        },
+        {
+          "id": "x",
+          "kind": "kubi.core:declare",
+          "version": 1,
+          "properties": {
+            "name": "x",
+            "type": "DOUBLE"
+          },
+          "inputs": {
+            "initial": {
+              "id": "x-start",
+              "kind": "kubi.core:double",
+              "version": 1,
+              "properties": {
+                "value": "200.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "dx",
+          "kind": "kubi.core:declare",
+          "version": 1,
+          "properties": {
+            "name": "dx",
+            "type": "DOUBLE"
+          },
+          "inputs": {
+            "initial": {
+              "id": "dx-start",
+              "kind": "kubi.core:double",
+              "version": 1,
+              "properties": {
+                "value": "4.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "key-right",
+          "kind": "kubi.canvas:on-key",
+          "version": 1,
+          "properties": {
+            "canvas": "open",
+            "key": "Right"
+          },
+          "regions": {
+            "body": [
+              {
+                "id": "move-right",
+                "kind": "kubi.core:set",
+                "version": 1,
+                "properties": {
+                  "variable": "x"
+                },
+                "inputs": {
+                  "value": {
+                    "id": "add-right",
+                    "kind": "kubi.core:add",
+                    "version": 1,
+                    "inputs": {
+                      "left": {
+                        "id": "read-x-right",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "x"
+                        }
+                      },
+                      "right": {
+                        "id": "ten-right",
+                        "kind": "kubi.core:double",
+                        "version": 1,
+                        "properties": {
+                          "value": "10.0"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "key-left",
+          "kind": "kubi.canvas:on-key",
+          "version": 1,
+          "properties": {
+            "canvas": "open",
+            "key": "Left"
+          },
+          "regions": {
+            "body": [
+              {
+                "id": "move-left",
+                "kind": "kubi.core:set",
+                "version": 1,
+                "properties": {
+                  "variable": "x"
+                },
+                "inputs": {
+                  "value": {
+                    "id": "sub-left",
+                    "kind": "kubi.core:subtract",
+                    "version": 1,
+                    "inputs": {
+                      "left": {
+                        "id": "read-x-left",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "x"
+                        }
+                      },
+                      "right": {
+                        "id": "ten-left",
+                        "kind": "kubi.core:double",
+                        "version": 1,
+                        "properties": {
+                          "value": "10.0"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "animate",
+          "kind": "kubi.canvas:animate",
+          "version": 1,
+          "properties": {
+            "canvas": "open"
+          },
+          "inputs": {
+            "fps": {
+              "id": "fps-30",
+              "kind": "kubi.core:int",
+              "version": 1,
+              "properties": {
+                "value": "30"
+              }
+            }
+          },
+          "regions": {
+            "body": [
+              {
+                "id": "step-x",
+                "kind": "kubi.core:set",
+                "version": 1,
+                "properties": {
+                  "variable": "x"
+                },
+                "inputs": {
+                  "value": {
+                    "id": "add-dx",
+                    "kind": "kubi.core:add",
+                    "version": 1,
+                    "inputs": {
+                      "left": {
+                        "id": "read-x-step",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "x"
+                        }
+                      },
+                      "right": {
+                        "id": "read-dx-step",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "dx"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "bounce-right",
+                "kind": "kubi.core:if",
+                "version": 1,
+                "inputs": {
+                  "condition": {
+                    "id": "cmp-right",
+                    "kind": "kubi.core:compare",
+                    "version": 1,
+                    "properties": {
+                      "operator": "GREATER"
+                    },
+                    "inputs": {
+                      "left": {
+                        "id": "read-x-cmp-right",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "x"
+                        }
+                      },
+                      "right": {
+                        "id": "max-x",
+                        "kind": "kubi.core:double",
+                        "version": 1,
+                        "properties": {
+                          "value": "370.0"
+                        }
+                      }
+                    }
+                  }
+                },
+                "regions": {
+                  "then": [
+                    {
+                      "id": "flip-dx-right",
+                      "kind": "kubi.core:set",
+                      "version": 1,
+                      "properties": {
+                        "variable": "dx"
+                      },
+                      "inputs": {
+                        "value": {
+                          "id": "negate-dx-right",
+                          "kind": "kubi.core:subtract",
+                          "version": 1,
+                          "inputs": {
+                            "left": {
+                              "id": "zero-right",
+                              "kind": "kubi.core:double",
+                              "version": 1,
+                              "properties": {
+                                "value": "0.0"
+                              }
+                            },
+                            "right": {
+                              "id": "read-dx-right",
+                              "kind": "kubi.core:read",
+                              "version": 1,
+                              "properties": {
+                                "variable": "dx"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "else": []
+                }
+              },
+              {
+                "id": "bounce-left",
+                "kind": "kubi.core:if",
+                "version": 1,
+                "inputs": {
+                  "condition": {
+                    "id": "cmp-left",
+                    "kind": "kubi.core:compare",
+                    "version": 1,
+                    "properties": {
+                      "operator": "LESS"
+                    },
+                    "inputs": {
+                      "left": {
+                        "id": "read-x-cmp-left",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "x"
+                        }
+                      },
+                      "right": {
+                        "id": "min-x",
+                        "kind": "kubi.core:double",
+                        "version": 1,
+                        "properties": {
+                          "value": "30.0"
+                        }
+                      }
+                    }
+                  }
+                },
+                "regions": {
+                  "then": [
+                    {
+                      "id": "flip-dx-left",
+                      "kind": "kubi.core:set",
+                      "version": 1,
+                      "properties": {
+                        "variable": "dx"
+                      },
+                      "inputs": {
+                        "value": {
+                          "id": "negate-dx-left",
+                          "kind": "kubi.core:subtract",
+                          "version": 1,
+                          "inputs": {
+                            "left": {
+                              "id": "zero-left",
+                              "kind": "kubi.core:double",
+                              "version": 1,
+                              "properties": {
+                                "value": "0.0"
+                              }
+                            },
+                            "right": {
+                              "id": "read-dx-left",
+                              "kind": "kubi.core:read",
+                              "version": 1,
+                              "properties": {
+                                "variable": "dx"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "else": []
+                }
+              },
+              {
+                "id": "clear",
+                "kind": "kubi.canvas:clear",
+                "version": 1,
+                "properties": {
+                  "canvas": "open"
+                },
+                "inputs": {
+                  "color": {
+                    "id": "white",
+                    "kind": "kubi.canvas:named-color",
+                    "version": 1,
+                    "properties": {
+                      "color": "white"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "ball",
+                "kind": "kubi.canvas:circle",
+                "version": 1,
+                "properties": {
+                  "canvas": "open"
+                },
+                "inputs": {
+                  "color": {
+                    "id": "blue",
+                    "kind": "kubi.canvas:named-color",
+                    "version": 1,
+                    "properties": {
+                      "color": "blue"
+                    }
+                  },
+                  "x": {
+                    "id": "read-x-ball",
+                    "kind": "kubi.core:read",
+                    "version": 1,
+                    "properties": {
+                      "variable": "x"
+                    }
+                  },
+                  "y": {
+                    "id": "ball-y",
+                    "kind": "kubi.core:double",
+                    "version": 1,
+                    "properties": {
+                      "value": "200.0"
+                    }
+                  },
+                  "radius": {
+                    "id": "ball-radius",
+                    "kind": "kubi.core:double",
+                    "version": 1,
+                    "properties": {
+                      "value": "24.0"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "hint",
+                "kind": "kubi.canvas:text",
+                "version": 1,
+                "properties": {
+                  "canvas": "open"
+                },
+                "inputs": {
+                  "color": {
+                    "id": "black",
+                    "kind": "kubi.canvas:named-color",
+                    "version": 1,
+                    "properties": {
+                      "color": "black"
+                    }
+                  },
+                  "text": {
+                    "id": "hint-text",
+                    "kind": "kubi.core:string",
+                    "version": 1,
+                    "properties": {
+                      "value": "Use Left and Right keys"
+                    }
+                  },
+                  "x": {
+                    "id": "hint-x",
+                    "kind": "kubi.core:double",
+                    "version": 1,
+                    "properties": {
+                      "value": "80.0"
+                    }
+                  },
+                  "y": {
+                    "id": "hint-y",
+                    "kind": "kubi.core:double",
+                    "version": 1,
+                    "properties": {
+                      "value": "40.0"
+                    }
+                  },
+                  "size": {
+                    "id": "hint-size",
+                    "kind": "kubi.core:double",
+                    "version": 1,
+                    "properties": {
+                      "value": "18.0"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "print-hint",
+          "kind": "kubi.core:print",
+          "version": 1,
+          "inputs": {
+            "value": {
+              "id": "console-text",
+              "kind": "kubi.core:string",
+              "version": 1,
+              "properties": {
+                "value": "Bouncing! Use Left and Right arrow keys, then close the window."
+              }
+            }
+          }
+        }
+      ],
+      "functions": []
+    }
+  },
+  "editor": {
+    "collapsed": [],
+    "showKotlin": true,
+    "showPalette": true,
+    "showInspector": true,
+    "showConsole": true
+  }
+}

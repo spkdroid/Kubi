@@ -1,0 +1,170 @@
+{
+  "format": "kubi-project",
+  "schemaVersion": 1,
+  "languageVersion": 1,
+  "projectId": "example-score",
+  "name": "Score",
+  "libraries": [
+    {
+      "id": "kubi.core",
+      "version": 1
+    }
+  ],
+  "program": {
+    "id": "program",
+    "kind": "kubi.core:program",
+    "version": 1,
+    "regions": {
+      "body": [
+        {
+          "id": "declare-score",
+          "kind": "kubi.core:declare",
+          "version": 1,
+          "properties": {
+            "name": "score",
+            "type": "INT"
+          },
+          "inputs": {
+            "initial": {
+              "id": "zero",
+              "kind": "kubi.core:int",
+              "version": 1,
+              "properties": {
+                "value": "0"
+              }
+            }
+          }
+        },
+        {
+          "id": "repeat-five",
+          "kind": "kubi.core:repeat",
+          "version": 1,
+          "inputs": {
+            "count": {
+              "id": "five",
+              "kind": "kubi.core:int",
+              "version": 1,
+              "properties": {
+                "value": "5"
+              }
+            }
+          },
+          "regions": {
+            "body": [
+              {
+                "id": "increase-score",
+                "kind": "kubi.core:set",
+                "version": 1,
+                "properties": {
+                  "variable": "declare-score"
+                },
+                "inputs": {
+                  "value": {
+                    "id": "add-two",
+                    "kind": "kubi.core:add",
+                    "version": 1,
+                    "inputs": {
+                      "left": {
+                        "id": "read-score",
+                        "kind": "kubi.core:read",
+                        "version": 1,
+                        "properties": {
+                          "variable": "declare-score"
+                        }
+                      },
+                      "right": {
+                        "id": "two",
+                        "kind": "kubi.core:int",
+                        "version": 1,
+                        "properties": {
+                          "value": "2"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "check-score",
+          "kind": "kubi.core:if",
+          "version": 1,
+          "inputs": {
+            "condition": {
+              "id": "at-least-ten",
+              "kind": "kubi.core:compare",
+              "version": 1,
+              "properties": {
+                "operator": "GREATER_EQUAL"
+              },
+              "inputs": {
+                "left": {
+                  "id": "read-score-final",
+                  "kind": "kubi.core:read",
+                  "version": 1,
+                  "properties": {
+                    "variable": "declare-score"
+                  }
+                },
+                "right": {
+                  "id": "ten",
+                  "kind": "kubi.core:int",
+                  "version": 1,
+                  "properties": {
+                    "value": "10"
+                  }
+                }
+              }
+            }
+          },
+          "regions": {
+            "then": [
+              {
+                "id": "print-win",
+                "kind": "kubi.core:print",
+                "version": 1,
+                "inputs": {
+                  "value": {
+                    "id": "text-win",
+                    "kind": "kubi.core:string",
+                    "version": 1,
+                    "properties": {
+                      "value": "You win!"
+                    }
+                  }
+                }
+              }
+            ],
+            "else": [
+              {
+                "id": "print-try-again",
+                "kind": "kubi.core:print",
+                "version": 1,
+                "inputs": {
+                  "value": {
+                    "id": "text-try-again",
+                    "kind": "kubi.core:string",
+                    "version": 1,
+                    "properties": {
+                      "value": "Try again."
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "functions": []
+    }
+  },
+  "editor": {
+    "collapsed": [],
+    "showKotlin": true,
+    "showPalette": true,
+    "showInspector": true,
+    "showConsole": true
+  }
+}

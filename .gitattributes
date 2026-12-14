@@ -1,0 +1,5 @@
+* text=auto
+# Shell scripts must keep Unix line endings; Kubi also copies gradlew into exported projects.
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
